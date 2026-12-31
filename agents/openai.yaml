@@ -1,0 +1,4 @@
+interface:
+  display_name: "AstroBox 头图"
+  short_description: "为 AstroBox 社区设计纯 SVG 资源头图，按官方示例检查缩略图"
+  default_prompt: "用 $astrobox-cover 为当前项目制作一张纯 SVG 社区头图。"
