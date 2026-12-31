@@ -2,8 +2,6 @@
 
 用于制作、重排和审阅 [AstroBox](https://astrobox.online/) 资源社区头图的 Codex Skill。面向快应用、表盘、模块与插件，从项目功能提炼主视觉，生成可编辑的静态纯矢量 SVG。
 
-![WLAN 模块 SVG 头图示例](assets/wlan.svg)
-
 ## 能力
 
 - 默认生成 `1200 × 800`、`3:2` 的 SVG，默认保存为工作区的 `cover.svg`。
