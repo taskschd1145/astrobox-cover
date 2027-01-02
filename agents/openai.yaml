@@ -1,4 +1,4 @@
 interface:
   display_name: "AstroBox 头图"
-  short_description: "为 AstroBox 社区设计纯 SVG 资源头图，按官方示例检查缩略图"
-  default_prompt: "用 $astrobox-cover 为当前项目制作一张纯 SVG 社区头图。"
+  short_description: "配合 apple-design 制作 AstroBox 纯 SVG 社区头图"
+  default_prompt: "使用 $apple-design 和 $astrobox-cover，为当前项目共同设计并检查一张纯 SVG AstroBox 社区头图。"

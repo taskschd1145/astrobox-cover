@@ -1,6 +1,6 @@
 # AstroBox 头图生成 Skill
 
-用于制作、重排和审阅 [AstroBox](https://astrobox.online/) 资源社区头图的 AI 设计 Skill。面向快应用、表盘、模块与插件，从项目功能提炼主视觉，生成可编辑的静态纯矢量 SVG。
+用于制作、重排和审阅 [AstroBox](https://astrobox.online/) 资源社区头图的 AI 设计 Skill。面向快应用、表盘、模块与插件，从项目功能提炼主视觉，生成可编辑的静态纯矢量 SVG。本 Skill **必须与 [Apple Design Skill](https://github.com/dickwu/apple-design-skill) 配合使用**。
 
 ![星夜曲奇 AstroBox 社区头图示例](assets/night-cookie-preview.png)
 
@@ -16,47 +16,50 @@
 
 ## 模型与工具
 
-不限定 Codex。任何能够阅读项目文件、编写 SVG、运行 Python 并预览渲染结果的 AI 助手都可以使用本 Skill。支持 Agent Skills 的工具可以直接载入目录，其他助手可以读取 [`SKILL.md`](SKILL.md) 与相关的 [`references/review.md`](references/review.md) 按同样流程工作。
+不限定 Codex。任何能够载入两项 Skill、阅读项目文件、编写 SVG、运行 Python 并预览渲染结果的 AI 助手都可以使用。支持 Agent Skills 的工具可以安装两项技能；其他助手可以先读取 [Apple Design Skill](https://github.com/dickwu/apple-design-skill) 的 `SKILL.md`，再读取本仓库的 [`SKILL.md`](SKILL.md) 与相关的 [`references/review.md`](references/review.md)。
 
-建议优先选择审美和视觉布局能力较强的模型，例如 **GPT-6.3 Astra**。模型是建议，不是硬性要求；最终仍应以原尺寸与社区卡片尺寸下的实际效果为准。运行结构检查脚本需要 Python 3.9 或更高版本。
+建议优先选择审美和视觉布局能力较强的模型，例如 **GPT-6.3 Astra**。视觉模型建议不限定特定产品，也不替代必需的 Apple Design Skill。最终以原尺寸与社区卡片尺寸下的实际效果为准。运行结构检查脚本需要 Python 3.9 或更高版本。
 
 ## 获取与安装
 
-克隆到任意自有目录即可开始使用：
+先安装两项 Skill：
 
 ```powershell
-git clone https://github.com/taskschd1145/astrobox-cover.git
+npx skills add taskschd1145/astrobox-cover -g
+npx skills add dickwu/apple-design-skill -g
 ```
 
-直接在对话中引用本地的 `astrobox-cover/SKILL.md`，让助手按其中的流程制作或审查头图：
+需要更新时分别运行：
 
-```text
-请按 astrobox-cover/SKILL.md 的流程，为当前项目制作一张 AstroBox 社区头图，突出核心功能。
+```powershell
+npx skills update astrobox-cover
+npx skills update apple-design
 ```
 
-如果所用工具支持安装个人 Skill，也可以把仓库放进它约定的目录。以 Codex 为例，可选安装到个人技能目录：
+如果工具不支持 skills CLI，可分别克隆到它的 Skill 目录。这里用 Codex 的个人目录举例：
 
 ```powershell
 git clone https://github.com/taskschd1145/astrobox-cover.git "$HOME/.codex/skills/astrobox-cover"
+git clone https://github.com/dickwu/apple-design-skill.git "$HOME/.codex/skills/apple-design"
 ```
 
-如果设置了 `CODEX_HOME`，把目标目录改为 `$CODEX_HOME/skills/astrobox-cover`。目标目录应尚不存在。`agents/openai.yaml` 是 Codex 的可选界面元数据，其他工具可以直接忽略。
+如需安装到 Codex 以外的工具，请将两项技能都放入其支持的目录。`agents/openai.yaml` 是 Codex 可选界面元数据。
 
 ## 使用
 
-在 Codex 中安装后可以按名称调用：
+确保两项 Skill 均已安装后，在同一次任务中共同调用：
 
 ```text
-$astrobox-cover 为当前项目制作一张 AstroBox 社区头图，突出核心功能。
+$apple-design 与 $astrobox-cover 配合，为当前项目制作一张 AstroBox 社区头图。先读取两个 SKILL.md，使用 Apple Design 的审美与 Craft 判断确定布局，再遵守 AstroBox 的纯 SVG 与审核规范生成并目检。
 ```
 
-未安装为个人技能时，可直接引用路径。审查已有头图也可以这样写：
+审查已有头图时：
 
 ```text
-请按 astrobox-cover/SKILL.md 审核这张头图，指出缩略图下的主要问题并给出重排方案。
+$apple-design 与 $astrobox-cover 一起检查这张 AstroBox 头图，将 Apple 原生界面规则用于适用的产品界面，并结合视觉层级、审美观点和 AstroBox 审核标准给出可执行的重排方案。
 ```
 
-Skill 会先确定资源名、类型与核心卖点，再绘制 SVG。生成后应在原尺寸与社区卡片尺寸下目检，确认字体、裁切、留白与视觉层级。示例中的文字、插画、材质与氛围可以借鉴，具体构图应随产品特点变化。
+先让 `apple-design` 从产品特点确立视觉观点、排版与删减方向，再由 `astrobox-cover` 检查资源类型、官方审核依据、SVG 结构与缩略图。生成后在原尺寸与社区卡片尺寸下复查字体、裁切、留白和视觉层级。两项 Skill 均保持完整能力，调用顺序可按任务调整。
 
 ## 检查脚本
 
@@ -77,7 +80,7 @@ python scripts/check_svg.py "D:/path/to/cover.svg"
 ├── assets/night-cookie-preview.png  星夜曲奇示例预览
 ├── references/review.md     官方依据、示例观察与 Figma 预览
 ├── scripts/check_svg.py     SVG 结构检查
-└── LICENSE                  MITNC-1.1 许可证
+└── LICENSE                  MIT 许可证
 ```
 
 ## 官方资料与边界
@@ -91,6 +94,4 @@ python scripts/check_svg.py "D:/path/to/cover.svg"
 
 ## 许可证
 
-本项目采用 [MIT + No Capture License (MITNC-1.1)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)，SPDX 标识为 `LicenseRef-MITNC-1.1`。`LICENSE` 按上游说明保留许可证全文，仅将版权行改为本项目署名。
-
-MITNC 的 `NC` 指 **No Capture**。非排除方可用于商业项目、修改、再分发和销售。许可证对特定受控组织的模型研究与访问设置限制，详情以 [`LICENSE`](LICENSE) 全文为准。该许可证属于 source-available，并非 OSI 认可的 Open Source 许可证，也不是 Creative Commons 非商业许可证。
+本项目使用标准 MIT License，适用于本仓库文件，版权年份与权利人以 [`LICENSE`](LICENSE) 为准。Apple Design Skill 是单独安装的第三方项目，遵循其[仓库所附许可证](https://github.com/dickwu/apple-design-skill/blob/main/LICENSE)，不属于本仓库的 MIT 授权范围。
